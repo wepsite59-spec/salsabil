@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلسبيل • Salsabil</title>
+<meta name="description" content="A cinematic welcome, made on the day Salsabil was born.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink&family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf3e7;
+    --soft-white:#fffdfa;
+    --pink:#f6d7e3;
+    --lavender:#e3d9f3;
+    --blue:#d9e6f5;
+    --gold:#e3c491;
+    --gold-deep:#c9a25e;
+    --ink:#4a4056;
+    --ink-soft:#6f6480;
+    --night:#241f38;
+    --night-deep:#161228;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Poppins',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+    position:relative;
+  }
+  .ar{
+    font-family:'Cairo',sans-serif;
+    direction:rtl;
+    unicode-bidi:isolate;
+  }
+  .ar-title{
+    font-family:'Aref Ruqaa Ink', serif;
+    direction:rtl;
+    unicode-bidi:isolate;
+  }
+  .en-title{
+    font-family:'Playfair Display', serif;
+  }
+  h1,h2,h3{ font-weight:500; letter-spacing:.02em; }
+  a, button{ font-family:inherit; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  ::selection{ background:var(--pink); color:var(--ink); }
+
+  :focus-visible{
+    outline:2px solid var(--gold-deep);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Scroll-linked background wash ---------- */
+  #bg-wash{
+    position:fixed; inset:0; z-index:-2;
+    background:linear-gradient(
+      180deg,
+      var(--cream) 0%,
+      var(--pink) 18%,
+      var(--lavender) 36%,
+      var(--blue) 54%,
+      var(--gold) 70%,
+      var(--lavender) 84%,
+      var(--night) 100%
+    );
+    background-size:100% 650%;
+    background-position:0 0%;
+    transition:background-position .15s linear;
+  }
+  #bg-grain{
+    position:fixed; inset:0; z-index:-1;
+    opacity:.05; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Floating decor ---------- */
+  .decor-layer{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .cloud{
+    position:absolute; opacity:.75; filter:blur(.3px);
+    animation:driftCloud linear infinite;
+  }
+  @keyframes driftCloud{
+    from{ transform:translateX(-10vw); }
+    to{ transform:translateX(110vw); }
+  }
+  .star{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle, #fff 0%, rgba(255,255,255,0) 70%);
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.25; transform:scale(.8); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+  .sparkle{
+    position:absolute; width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px 2px rgba(227,196,145,.8);
+    animation:sparkleFloat ease-in-out infinite;
+  }
+  @keyframes sparkleFloat{
+    0%{ transform:translateY(0) scale(.6); opacity:0; }
+    30%{ opacity:1; }
+    100%{ transform:translateY(-60px) scale(1); opacity:0; }
+  }
+  .petal{
+    position:absolute; width:14px; height:18px;
+    background:linear-gradient(160deg, var(--pink), var(--lavender));
+    border-radius:70% 20% 70% 20%;
+    animation:petalFall linear infinite;
+    opacity:.85;
+  }
+  @keyframes petalFall{
+    0%{ transform:translateY(-10%) translateX(0) rotate(0deg); }
+    50%{ transform:translateY(55vh) translateX(30px) rotate(180deg); }
+    100%{ transform:translateY(120vh) translateX(-10px) rotate(360deg); }
+  }
+  .butterfly{
+    position:absolute; width:22px; height:16px;
+    animation:flutter ease-in-out infinite;
+  }
+  .butterfly svg{ width:100%; height:100%; animation:flap .5s ease-in-out infinite; transform-origin:center; }
+  @keyframes flap{ 0%,100%{ transform:scaleX(1); } 50%{ transform:scaleX(.6); } }
+  @keyframes flutter{
+    0%{ transform:translate(0,0); }
+    25%{ transform:translate(30px,-20px); }
+    50%{ transform:translate(60px,10px); }
+    75%{ transform:translate(30px,-15px); }
+    100%{ transform:translate(0,0); }
+  }
+  .bubble{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.6);
+    animation:bubbleRise linear infinite;
+  }
+  @keyframes bubbleRise{
+    0%{ transform:translateY(0); opacity:0; }
+    10%{ opacity:.8; }
+    100%{ transform:translateY(-100vh); opacity:0; }
+  }
+  .moon{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fffef4, var(--gold) 70%, var(--gold-deep) 100%);
+    box-shadow:0 0 60px 18px rgba(227,196,145,.45);
+  }
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed; inset:0; z-index:999;
+    background:linear-gradient(180deg, #efe3f6 0%, #dfe8f6 45%, #241f38 100%);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    cursor:pointer;
+    transition:opacity 1.2s ease, visibility 1.2s ease;
+  }
+  #loader.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  #loader .moon{ width:90px; height:90px; top:14%; right:18%; opacity:.9; }
+  .loader-name{
+    font-family:'Aref Ruqaa Ink', serif;
+    font-size:clamp(3rem, 10vw, 6.5rem);
+    color:#fffdfa;
+    text-shadow:0 0 30px rgba(255,255,255,.5);
+    opacity:0;
+    letter-spacing:.05em;
+    animation:nameReveal 2.6s ease forwards .4s;
+  }
+  .loader-name-en{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:clamp(1rem, 2.6vw, 1.4rem);
+    color:#e9e3f5;
+    opacity:0;
+    letter-spacing:.4em;
+    text-transform:uppercase;
+    margin-top:.6rem;
+    animation:nameReveal 2s ease forwards 2.4s;
+  }
+  @keyframes nameReveal{
+    from{ opacity:0; transform:translateY(14px) scale(.96); filter:blur(6px); }
+    to{ opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+  }
+  .loader-prompt{
+    margin-top:3rem; opacity:0;
+    color:#e9e3f5; font-size:.85rem; letter-spacing:.15em;
+    animation:promptFade 2s ease forwards 4.6s, promptPulse 2.4s ease-in-out infinite 4.6s;
+  }
+  @keyframes promptFade{ to{ opacity:.85; } }
+  @keyframes promptPulse{ 0%,100%{ opacity:.5; } 50%{ opacity:1; } }
+
+  /* ---------- Sections shared ---------- */
+  section{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:6rem 1.5rem;
+    overflow:hidden;
+  }
+  .reveal{
+    opacity:0; transform:translateY(30px);
+    transition:opacity 1.2s ease, transform 1.2s ease;
+  }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Music toggle ---------- */
+  #music-toggle{
+    position:fixed; bottom:1.6rem; right:1.6rem; z-index:500;
+    width:52px; height:52px; border-radius:50%;
+    background:rgba(255,253,250,.75); backdrop-filter:blur(6px);
+    border:1px solid rgba(227,196,145,.6);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 4px 18px rgba(74,64,86,.15);
+    transition:transform .3s ease, background .3s ease;
+  }
+  #music-toggle:hover{ transform:scale(1.08); }
+  #music-toggle svg{ width:22px; height:22px; }
+
+  /* ================= SECTION 1 : CINEMATIC OPENING ================= */
+  #hero{ background:transparent; flex-direction:column; text-align:center; }
+  .hero-lines{
+    position:relative; min-height:14rem;
+    display:flex; align-items:center; justify-content:center;
+    max-width:52rem;
+  }
+  .hero-line{
+    position:absolute; left:0; right:0;
+    opacity:0;
+    font-size:clamp(1.2rem, 3.4vw, 2rem);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .hero-line.ar{ font-weight:500; }
+  .hero-line.en{ font-family:'Playfair Display', serif; font-style:italic; color:var(--ink-soft); }
+  .hero-line.show{ animation:lineIn 3.2s ease forwards; }
+  @keyframes lineIn{
+    0%{ opacity:0; transform:translateY(18px); filter:blur(6px); }
+    18%{ opacity:1; transform:translateY(0); filter:blur(0); }
+    82%{ opacity:1; }
+    100%{ opacity:0; transform:translateY(-12px); filter:blur(4px); }
+  }
+  .hero-final{ margin-top:2rem; opacity:0; transition:opacity 2s ease 1s; }
+  .hero-final.show{ opacity:1; }
+  .hero-final .ar-title{ font-size:clamp(3.5rem, 11vw, 7.5rem); color:#5a4b6b; text-shadow:0 4px 30px rgba(227,196,145,.55); }
+  .hero-final .en-title{ font-size:clamp(1.1rem, 3vw, 1.6rem); letter-spacing:.5em; text-transform:uppercase; color:var(--ink-soft); margin-top:.4rem; }
+
+  /* ================= SECTION 2 : BIRTH INFO ================= */
+  #info{ background:transparent; }
+  .info-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:2rem; max-width:60rem; width:100%;
+  }
+  .info-card{
+    background:rgba(255,253,250,.55);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:26px;
+    padding:2.4rem 1.6rem;
+    text-align:center;
+    box-shadow:0 18px 40px -18px rgba(74,64,86,.25);
+    animation:floatCard 6s ease-in-out infinite;
+  }
+  .info-card:nth-child(2){ animation-delay:.6s; }
+  .info-card:nth-child(3){ animation-delay:1.2s; }
+  .info-card:nth-child(4){ animation-delay:1.8s; }
+  @keyframes floatCard{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  .info-icon{ width:34px; height:34px; margin:0 auto 1rem; opacity:.85; }
+  .info-label{ font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.6rem; }
+  .info-value.ar-title{ font-size:1.9rem; color:var(--ink); }
+  .info-value.en-title{ font-size:1.3rem; color:var(--ink); }
+
+  /* ================= SECTION 3 : LETTER FROM THE FUTURE ================= */
+  #letter-future{ background:transparent; }
+  .paper-card{
+    max-width:42rem; width:100%;
+    background:var(--soft-white);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.035'/%3E%3C/svg%3E");
+    border-radius:6px;
+    padding:3rem 2.4rem;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(74,64,86,.3);
+  }
+  .paper-card::before{
+    content:''; position:absolute; inset:12px;
+    border:1.5px solid var(--gold); border-radius:2px;
+    pointer-events:none;
+  }
+  .paper-card::after{
+    content:''; position:absolute; inset:17px;
+    border:.5px solid var(--gold); border-radius:2px;
+    pointer-events:none;
+  }
+  .paper-body{ position:relative; text-align:center; }
+  .paper-body .ar{ font-size:1.25rem; line-height:2.2; color:var(--ink); margin-bottom:1.8rem; }
+  .paper-body .en-title{ font-size:1.05rem; font-style:italic; line-height:2; color:var(--ink-soft); }
+  .paper-sign{ margin-top:1.6rem; font-family:'Aref Ruqaa Ink', serif; font-size:1.6rem; color:var(--gold-deep); }
+
+  /* ================= SECTION 4 : WISHES IN THE STARS ================= */
+  #wishes{
+    background:radial-gradient(ellipse at center, #2c2650 0%, var(--night) 60%, var(--night-deep) 100%);
+    min-height:100vh; flex-direction:column;
+  }
+  #wishes .section-title{ color:#fbf3e7; text-align:center; margin-bottom:1rem; }
+  #wishes .section-title .ar-title{ font-size:clamp(1.8rem,4vw,2.6rem); }
+  #wishes .section-title .en-title{ font-size:1rem; letter-spacing:.3em; text-transform:uppercase; color:#cabde0; margin-top:.4rem; }
+  #wishes .hint{ color:#b7abd1; font-size:.85rem; margin-bottom:2rem; text-align:center; }
+  .star-field{ position:relative; width:100%; max-width:70rem; height:60vh; min-height:340px; }
+  .wish-star{
+    position:absolute; width:14px; height:14px; border:none; background:none; cursor:pointer;
+    padding:0;
+  }
+  .wish-star::before{
+    content:''; position:absolute; inset:0; margin:auto; width:6px; height:6px; border-radius:50%;
+    background:#fff8e8; box-shadow:0 0 10px 3px rgba(255,248,232,.75);
+    animation:twinkle ease-in-out infinite;
+  }
+  .wish-star:hover::before, .wish-star:focus-visible::before{ box-shadow:0 0 16px 6px rgba(255,222,150,.9); }
+  #wish-modal{
+    position:fixed; inset:0; z-index:600;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(22,18,40,.55); backdrop-filter:blur(4px);
+    opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s ease;
+  }
+  #wish-modal.show{ opacity:1; visibility:visible; }
+  .wish-box{
+    background:var(--soft-white); border-radius:22px; padding:2.4rem 2rem; max-width:26rem; width:88%;
+    text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.35);
+    transform:scale(.9); transition:transform .4s ease;
+  }
+  #wish-modal.show .wish-box{ transform:scale(1); }
+  .wish-box .ar{ font-size:1.25rem; color:var(--ink); margin-bottom:.6rem; }
+  .wish-box .en-title{ font-style:italic; color:var(--ink-soft); font-size:1rem; }
+  .wish-close{
+    margin-top:1.6rem; border:1px solid var(--gold-deep); background:transparent; color:var(--gold-deep);
+    padding:.5rem 1.4rem; border-radius:30px; cursor:pointer; font-size:.85rem; letter-spacing:.05em;
+    transition:background .3s ease, color .3s ease;
+  }
+  .wish-close:hover{ background:var(--gold-deep); color:#fff; }
+
+  /* ================= SECTION 5 : LETTER FROM GRANDMA ================= */
+  #grandma{ background:transparent; flex-direction:column; }
+  #grandma .section-title{ text-align:center; margin-bottom:2.6rem; }
+  #grandma .section-title .ar-title{ font-size:clamp(1.8rem,4vw,2.6rem); color:var(--ink); }
+  .envelope-scene{ position:relative; width:min(90vw, 380px); }
+  .envelope{ position:relative; width:100%; padding-top:68%; }
+  .env-part{ position:absolute; inset:0; }
+  .env-back{
+    background:linear-gradient(160deg, #f4dbe4, #e9c9d8);
+    border-radius:10px;
+    box-shadow:0 25px 45px -18px rgba(74,64,86,.4);
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; right:0; height:52%;
+    background:linear-gradient(160deg, #f9e6ee, #f0d2e0);
+    clip-path:polygon(0 0, 100% 0, 50% 88%);
+    transform-origin:top center;
+    transition:transform 1.1s cubic-bezier(.6,.1,.3,1), opacity .8s ease .3s;
+    z-index:4;
+  }
+  .envelope-scene.open .env-flap{ transform:rotateX(180deg); opacity:0; }
+  .env-pocket{
+    position:absolute; left:0; right:0; bottom:0; height:66%;
+    background:linear-gradient(160deg, #f6d7e3, #e9bfd2);
+    clip-path:polygon(0 100%, 100% 100%, 100% 18%, 50% 55%, 0 18%);
+    z-index:3;
+  }
+  .env-ribbon{
+    position:absolute; left:50%; top:34%; width:22%; height:130%;
+    transform:translateX(-50%) rotate(0deg);
+    background:linear-gradient(180deg, #f2a8c0, #e88fae);
+    z-index:5; box-shadow:0 2px 8px rgba(0,0,0,.12);
+  }
+  .env-seal{
+    position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+    width:54px; height:54px; border-radius:50%; z-index:6;
+    background:radial-gradient(circle at 35% 30%, #d9915f, #a85a3a 75%);
+    box-shadow:0 4px 10px rgba(0,0,0,.3), inset 0 -3px 6px rgba(0,0,0,.25);
+    display:flex; align-items:center; justify-content:center;
+    color:#f9e6d2; font-family:'Aref Ruqaa Ink',serif; font-size:1.3rem;
+    cursor:pointer; border:none;
+    transition:transform .25s ease;
+  }
+  .env-seal:hover{ transform:translate(-50%,-50%) scale(1.08); }
+  .envelope-scene.open .env-seal{ animation:sealPop .5s ease forwards; }
+  @keyframes sealPop{ 0%{ transform:translate(-50%,-50%) scale(1); } 50%{ transform:translate(-50%,-50%) scale(1.3) rotate(15deg); opacity:1;} 100%{ transform:translate(-50%,-50%) scale(0); opacity:0; } }
+  .env-label{
+    position:absolute; left:50%; top:14%; transform:translateX(-50%); z-index:5;
+    text-align:center; color:#6b4a5c;
+  }
+  .env-label .ar-title{ font-size:1.15rem; }
+  .env-label .ar{ font-size:.85rem; opacity:.85; }
+
+  .letter-inner{
+    position:absolute; left:6%; right:6%; bottom:6%; height:80%;
+    background:var(--soft-white);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.04'/%3E%3C/svg%3E");
+    border-radius:4px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    transform:translateY(6%) scale(.94); opacity:0;
+    z-index:2; transition:transform 1.1s cubic-bezier(.2,.7,.3,1) .9s, opacity .9s ease .9s;
+    padding:1.6rem 1.4rem; overflow:hidden;
+    cursor:pointer;
+  }
+  .envelope-scene.open .letter-inner{ transform:translateY(-58%) scale(1); opacity:1; }
+  .letter-inner .ar{
+    font-size:1.02rem; line-height:2.1; color:#4a4056;
+    display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .letter-inner .read-more{
+    display:block; margin-top:.8rem; font-size:.78rem; color:var(--gold-deep); text-align:center; letter-spacing:.08em;
+  }
+  .letter-modal{
+    position:fixed; inset:0; z-index:700; display:flex; align-items:center; justify-content:center;
+    background:rgba(22,18,40,.6); backdrop-filter:blur(5px); padding:1.5rem;
+    opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s ease;
+  }
+  .letter-modal.show{ opacity:1; visibility:visible; }
+  .letter-modal-inner{
+    background:var(--soft-white); max-width:34rem; width:100%; max-height:82vh; overflow-y:auto;
+    border-radius:14px; padding:2.6rem 2rem; box-shadow:0 30px 70px rgba(0,0,0,.4);
+    transform:translateY(20px); transition:transform .4s ease;
+  }
+  .letter-modal.show .letter-modal-inner{ transform:translateY(0); }
+  .letter-modal-inner .ar{ font-size:1.15rem; line-height:2.3; white-space:pre-line; }
+  .letter-modal-close{
+    display:block; margin:1.6rem auto 0; border:1px solid var(--gold-deep); background:transparent;
+    color:var(--gold-deep); padding:.5rem 1.6rem; border-radius:30px; cursor:pointer; font-size:.85rem;
+  }
+  .letter-modal-close:hover{ background:var(--gold-deep); color:#fff; }
+
+  /* ================= SECTION 6 : TIME CAPSULE + FINAL ================= */
+  #capsule{
+    background:radial-gradient(ellipse at 50% 20%, #3a3260, var(--night) 55%, var(--night-deep) 100%);
+    flex-direction:column; min-height:100vh; text-align:center;
+  }
+  #capsule .capsule-text{ max-width:38rem; z-index:2; position:relative; }
+  #capsule .ar{ font-size:1.3rem; line-height:2.3; color:#f5eefb; margin-bottom:1.6rem; }
+  #capsule .en-title{ font-size:1rem; font-style:italic; line-height:2; color:#cabde0; }
+
+  #finale{
+    background:linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+    min-height:100vh; flex-direction:column; text-align:center;
+  }
+  .finale-line{
+    font-size:clamp(1.3rem, 3vw, 2rem); color:#fbf3e7; margin-bottom:1.2rem;
+    opacity:0; transition:opacity 1.6s ease;
+  }
+  .finale-line.ar-title{ font-size:clamp(1.6rem, 3.6vw, 2.4rem); }
+  .finale-line.show{ opacity:1; }
+  .finale-credit{
+    margin-top:3rem; font-size:.85rem; letter-spacing:.15em; color:#a89bc4;
+    opacity:0; transition:opacity 2s ease;
+  }
+  .finale-credit.show{ opacity:1; }
+  #fade-out{
+    position:fixed; inset:0; background:#0d0a1a; opacity:0; pointer-events:none; z-index:400;
+    transition:opacity 2.5s ease;
+  }
+  #fade-out.show{ opacity:1; }
+
+  @media (max-width:640px){
+    section{ padding:5rem 1.1rem; }
+    .envelope-scene{ width:92vw; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="bg-wash" aria-hidden="true"></div>
+  <div id="bg-grain" aria-hidden="true"></div>
+
+  <!-- ===================== LOADER ===================== -->
+  <div id="loader" role="button" tabindex="0" aria-label="ادخلي لبدء الحكاية / Enter the story">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="decor-layer" id="loader-decor" aria-hidden="true"></div>
+    <div class="loader-name">سلسبيل</div>
+    <div class="loader-name-en">Salsabil</div>
+    <div class="loader-prompt">المسي في أي مكان لتبدأ الحكاية &nbsp;•&nbsp; tap anywhere to begin</div>
+  </div>
+
+  <!-- ===================== MUSIC TOGGLE ===================== -->
+  <button id="music-toggle" aria-label="تشغيل / إيقاف الموسيقى">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4a4056" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="icon-on">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- ===================== SECTION 1 : CINEMATIC OPENING ===================== -->
+  <section id="hero">
+    <div class="decor-layer" id="hero-decor" aria-hidden="true"></div>
+    <div class="hero-lines" id="hero-lines">
+      <p class="hero-line ar" data-i="0">في بعض الأيام...</p>
+      <p class="hero-line ar" data-i="1">لا يولد طفل فقط... بل تبدأ حكاية جديدة.</p>
+      <p class="hero-line en" data-i="2">Some days... don't just welcome a baby...</p>
+      <p class="hero-line en" data-i="3">they welcome a beautiful new story.</p>
+      <p class="hero-line ar" data-i="4">في الثاني عشر من يوليو ٢٠٢٦...</p>
+      <p class="hero-line ar" data-i="5">بدأت أجمل الحكايات.</p>
+      <p class="hero-line en" data-i="6">On July 12, 2026 — a beautiful story began.</p>
+    </div>
+    <div class="hero-final" id="hero-final">
+      <div class="ar-title">سلسبيل</div>
+      <div class="en-title">Salsabil</div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2 : BIRTH INFO ===================== -->
+  <section id="info">
+    <div class="decor-layer" id="info-decor" aria-hidden="true"></div>
+    <div class="info-grid reveal">
+      <div class="info-card">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a25e" stroke-width="1.3"><path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12Z"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+        <div class="info-label">Name</div>
+        <div class="info-value ar-title">سلسبيل</div>
+      </div>
+      <div class="info-card">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a25e" stroke-width="1.3"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <div class="info-label">Birth Date</div>
+        <div class="info-value en-title">12 July 2026</div>
+      </div>
+      <div class="info-card">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a25e" stroke-width="1.3"><path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12Z"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <div class="info-label">Father</div>
+        <div class="info-value en-title">Omar</div>
+      </div>
+      <div class="info-card">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a25e" stroke-width="1.3"><path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12Z"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M12 8v2"/></svg>
+        <div class="info-label">Mother</div>
+        <div class="info-value en-title">Salma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3 : LETTER FROM THE FUTURE ===================== -->
+  <section id="letter-future">
+    <div class="paper-card reveal">
+      <div class="paper-body">
+        <p class="ar">عزيزتنا سلسبيل...<br>ربما لن تتذكري هذا اليوم...<br>لكن كل من حولك سيتذكره دائمًا...<br>لأنه اليوم الذي امتلأت فيه الدنيا بوجودك.<br><br>صنعنا هذا المكان ليبقى شاهدًا على بداية قصتك، حتى تعودي إليه يومًا ما، وتري كيف استقبلك العالم بكل الحب.</p>
+        <p class="en-title">Dear Salsabil,<br>You may never remember this day, but everyone around you always will.<br>This little place was created on the day you were born, so one day you can come back, and see where your beautiful story began.</p>
+        <div class="paper-sign">بكل الحب</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 4 : WISHES IN THE STARS ===================== -->
+  <section id="wishes">
+    <div class="section-title">
+      <div class="ar-title">أمنيات بين النجوم</div>
+      <div class="en-title">Wishes in the Stars</div>
+    </div>
+    <p class="hint ar">المسي أي نجمة لتقرئي أمنية &nbsp;•&nbsp; <span class="en" style="font-family:'Poppins',sans-serif; direction:ltr;">tap a star to reveal a wish</span></p>
+    <div class="star-field" id="star-field"></div>
+  </section>
+
+  <div id="wish-modal">
+    <div class="wish-box">
+      <p class="ar" id="wish-ar"></p>
+      <p class="en-title" id="wish-en"></p>
+      <button class="wish-close" id="wish-close">إغلاق &nbsp;/&nbsp; Close</button>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 5 : LETTER FROM GRANDMA ===================== -->
+  <section id="grandma">
+    <div class="section-title reveal">
+      <div class="ar-title">رسالة من تيتا</div>
+      <div class="en-title">A Letter From Grandma</div>
+    </div>
+    <div class="envelope-scene reveal" id="envelope-scene">
+      <div class="envelope">
+        <div class="env-part env-back"></div>
+        <div class="env-part letter-inner" id="letter-inner">
+          <p class="ar">نورتي البيت يا ست سلسبيل. شيلوني بحنية... ومتَبُصّوليش بعين راضية، بصّوا للفلوس اللي اتدفعت فيا. 😄
+
+نورتي الدنيا يا روح تيتا. ربنا يحفظك، ويبارك في عمرك، ويملأ أيامك بالفرح والصحة والسعادة، وتكبري وتحققي كل أحلامك، وتفضلي دايمًا منورة قلوب كل اللي حواليكي.
+
+بحبك جدًا يا أحلى سلسبيل.
+تيتا ❤️</p>
+          <span class="read-more ar">المسي لقراءة الرسالة كاملة</span>
+        </div>
+        <div class="env-part env-pocket"></div>
+        <div class="env-ribbon"></div>
+        <div class="env-label">
+          <div class="ar-title">إلى سلسبيل</div>
+          <div class="ar">من تيتا</div>
+        </div>
+        <button class="env-seal" id="env-seal" aria-label="افتحي الختم لقراءة الرسالة">س</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="letter-modal" id="letter-modal">
+    <div class="letter-modal-inner">
+      <p class="ar">نورتي البيت يا ست سلسبيل. شيلوني بحنية... ومتَبُصّوليش بعين راضية، بصّوا للفلوس اللي اتدفعت فيا. 😄
+
+نورتي الدنيا يا روح تيتا. ربنا يحفظك، ويبارك في عمرك، ويملأ أيامك بالفرح والصحة والسعادة، وتكبري وتحققي كل أحلامك، وتفضلي دايمًا منورة قلوب كل اللي حواليكي.
+
+بحبك جدًا يا أحلى سلسبيل.
+تيتا ❤️</p>
+      <button class="letter-modal-close" id="letter-modal-close">إغلاق &nbsp;/&nbsp; Close</button>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 6 : TIME CAPSULE ===================== -->
+  <section id="capsule">
+    <div class="decor-layer" id="capsule-decor" aria-hidden="true"></div>
+    <div class="capsule-text reveal">
+      <p class="ar">هذا الموقع صُنع في يوم ميلادك... ليكون ذكرى صغيرة تنتظرك عندما تكبرين.<br><br>وربما بعد سنوات طويلة... ستعودين إلى هنا، وتبتسمين وأنتِ تشاهدين أول صفحة من قصة حياتك.</p>
+      <p class="en-title">This website was created on the day you were born. One day, many years from now, you may return here and smile as you revisit the very first page of your story.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL SCENE ===================== -->
+  <section id="finale">
+    <div class="decor-layer" id="finale-decor" aria-hidden="true"></div>
+    <p class="finale-line en-title" data-f="0">Welcome to the world, Little Salsabil.</p>
+    <p class="finale-line ar-title" data-f="1">أهلًا بكِ في عالمنا يا سلسبيل.</p>
+    <p class="finale-credit" data-f="2">MADE WITH ENDLESS LOVE &nbsp;•&nbsp; FOR SALSABIL &nbsp;•&nbsp; JULY 12, 2026</p>
+  </section>
+
+  <div id="fade-out" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Utility ---------------- */
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  /* ---------------- Loader ---------------- */
+  var loader = document.getElementById('loader');
+  var entered = false;
+  function enterSite(){
+    if(entered) return;
+    entered = true;
+    loader.classList.add('hidden');
+    startAudio();
+    setTimeout(playHeroSequence, 300);
+  }
+  loader.addEventListener('click', enterSite);
+  loader.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' ') enterSite(); });
+  // safety: also allow scroll to dismiss
+  window.addEventListener('scroll', function(){ if(!entered) enterSite(); }, { passive:true, once:true });
+
+  /* ---------------- Decorative layers ---------------- */
+  function makeClouds(container, count){
+    for(var i=0;i<count;i++){
+      var c = document.createElement('div');
+      c.className='cloud';
+      var w = rand(90,220);
+      c.style.width = w+'px';
+      c.style.height = (w*0.42)+'px';
+      c.style.top = rand(4,60)+'%';
+      c.style.background = 'radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,.15))';
+      c.style.borderRadius = '50%';
+      c.style.animationDuration = rand(38,70)+'s';
+      c.style.animationDelay = '-'+rand(0,60)+'s';
+      container.appendChild(c);
+    }
+  }
+  function makeStars(container, count){
+    for(var i=0;i<count;i++){
+      var s = document.createElement('div');
+      s.className='star';
+      var size = rand(2,4);
+      s.style.width = size+'px'; s.style.height=size+'px';
+      s.style.left = rand(0,100)+'%';
+      s.style.top = rand(0,90)+'%';
+      s.style.animationDuration = rand(2,5)+'s';
+      s.style.animationDelay = '-'+rand(0,5)+'s';
+      container.appendChild(s);
+    }
+  }
+  function makeSparkles(container, count){
+    for(var i=0;i<count;i++){
+      var s = document.createElement('div');
+      s.className='sparkle';
+      s.style.left = rand(0,100)+'%';
+      s.style.top = rand(20,90)+'%';
+      s.style.animationDuration = rand(3,6)+'s';
+      s.style.animationDelay = '-'+rand(0,6)+'s';
+      container.appendChild(s);
+    }
+  }
+  function makePetals(container, count){
+    for(var i=0;i<count;i++){
+      var p = document.createElement('div');
+      p.className='petal';
+      p.style.left = rand(0,100)+'%';
+      p.style.animationDuration = rand(9,16)+'s';
+      p.style.animationDelay = '-'+rand(0,16)+'s';
+      container.appendChild(p);
+    }
+  }
+  function makeButterflies(container, count){
+    for(var i=0;i<count;i++){
+      var b = document.createElement('div');
+      b.className='butterfly';
+      b.style.left = rand(5,85)+'%';
+      b.style.top = rand(10,70)+'%';
+      b.style.animationDuration = rand(7,12)+'s';
+      b.style.animationDelay = '-'+rand(0,10)+'s';
+      b.innerHTML = '<svg viewBox="0 0 24 16"><path d="M12 8c-2-6-10-7-10-2 0 3 4 4 10 5 6-1 10-2 10-5 0-5-8-4-10 2Z" fill="#e8b7cd" opacity="0.85"/></svg>';
+      container.appendChild(b);
+    }
+  }
+
+  makeClouds(document.getElementById('loader-decor'), 4);
+  makeStars(document.getElementById('loader-decor'), 40);
+  makeClouds(document.getElementById('hero-decor'), 3);
+  makeStars(document.getElementById('hero-decor'), 25);
+  makeSparkles(document.getElementById('info-decor'), 10);
+  makeButterflies(document.getElementById('info-decor'), 2);
+  makeClouds(document.getElementById('capsule-decor'), 3);
+  makeStars(document.getElementById('capsule-decor'), 30);
+  makeStars(document.getElementById('finale-decor'), 35);
+  makePetals(document.getElementById('grandma') || document.body, 0); // reserved
+
+  var capsuleMoon = document.createElement('div');
+  capsuleMoon.className='moon';
+  capsuleMoon.style.width='70px'; capsuleMoon.style.height='70px';
+  capsuleMoon.style.top='10%'; capsuleMoon.style.left='12%'; capsuleMoon.style.opacity='.9';
+  document.getElementById('capsule-decor').appendChild(capsuleMoon);
+
+  /* soft falling petals over the grandma section */
+  var grandmaSection = document.getElementById('grandma');
+  var petalLayer = document.createElement('div');
+  petalLayer.className='decor-layer';
+  petalLayer.setAttribute('aria-hidden','true');
+  grandmaSection.insertBefore(petalLayer, grandmaSection.firstChild);
+  makePetals(petalLayer, 8);
+
+  /* ---------------- Scroll-linked background wash ---------------- */
+  var bgWash = document.getElementById('bg-wash');
+  function updateWash(){
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight>0 ? (scrollTop/docHeight) : 0;
+    bgWash.style.backgroundPosition = '0 ' + (pct*100) + '%';
+  }
+  window.addEventListener('scroll', updateWash, { passive:true });
+  updateWash();
+
+  /* ---------------- Reveal on scroll ---------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold:0.2 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  /* ---------------- Hero cinematic line sequence ---------------- */
+  var heroLines = document.querySelectorAll('.hero-line');
+  var heroFinal = document.getElementById('hero-final');
+  var heroPlayed = false;
+  function playHeroSequence(){
+    if(heroPlayed) return;
+    heroPlayed = true;
+    var delay = 300;
+    var step = 2900;
+    heroLines.forEach(function(line, idx){
+      setTimeout(function(){ line.classList.add('show'); }, delay + idx*step);
+    });
+    setTimeout(function(){ heroFinal.classList.add('show'); }, delay + heroLines.length*step);
+  }
+  // also trigger if hero scrolled into view without loader tap (fallback)
+  var heroObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) playHeroSequence(); });
+  }, { threshold:0.4 });
+  heroObserver.observe(document.getElementById('hero'));
+
+  /* ---------------- Wishes in the stars ---------------- */
+  var wishes = [
+    ["نتمنى لك حياة مليئة بالحب.","May your life be filled with love."],
+    ["ربنا يحفظك دائمًا يا سلسبيل.","May God always keep you safe."],
+    ["May your dreams always shine.","حلمك دايمًا يلمع ✦"],
+    ["May happiness always find you.","السعادة تلاقيكِ دايمًا."],
+    ["تكبري وانتِ محاطة بالحب.","May you grow surrounded by love."],
+    ["ربنا يملأ أيامك بالضحك.","May your days be full of laughter."],
+    ["يا رب تكوني دايمًا بخير.","May you always be well."],
+    ["May the world be gentle with you.","يارب الدنيا تبقى رقيقة معاكِ."],
+    ["تفتحي عينيكِ كل يوم على أمل جديد.","May you wake to new hope each day."],
+    ["ربنا يبارك خطواتك الأولى.","May God bless your very first steps."],
+    ["May you always know how loved you are.","تعرفي دايمًا قد إيه انتِ محبوبة."],
+    ["نتمنى لك قلبًا هادئًا دائمًا.","May your heart always be at peace."],
+    ["يا رب تكبري بصحة وعافية.","May you grow up healthy and strong."],
+    ["May curiosity light your way.","الفضول ينور طريقك."],
+    ["ربنا يحقق كل أحلامك يا سلسبيل.","May all your dreams come true."],
+    ["May kindness always find its way back to you.","اللطف يرجعلك دايمًا."],
+    ["تكوني فخر لكل من حولك.","May you make everyone around you proud."],
+    ["May your laughter fill every room.","ضحكتك تملأ كل مكان."],
+    ["ربنا يخليكِ لأهلك دايمًا.","May God keep you close to your family."],
+    ["May every year bring you more joy.","كل سنة تجيبلك فرح أكتر."],
+    ["يا رب تلاقي طريقك بثقة.","May you always find your way with confidence."],
+    ["May the stars always watch over you.","النجوم تحرسك دايمًا."],
+    ["نتمنى لك صداقات صادقة.","May you find true friendship."],
+    ["ربنا يبارك في عمرك يا سلسبيل.","May your life be blessed."],
+    ["May you always feel safe and loved.","تحسي دايمًا بالأمان والحب."],
+    ["يا رب تكوني قوية وطيبة.","May you grow strong and kind."],
+    ["May your story be gentle and beautiful.","حكايتك تكون رقيقة وجميلة."],
+    ["ربنا يخليكِ نور لبيتك دايمًا.","May you always be a light to your home."]
+  ];
+  var starField = document.getElementById('star-field');
+  var cols = 7, rows = 4;
+  var wIdx = 0;
+  for(var r=0;r<rows;r++){
+    for(var c=0;c<cols;c++){
+      if(wIdx>=wishes.length) break;
+      var btn = document.createElement('button');
+      btn.className='wish-star';
+      var left = (c/(cols-1))*92 + rand(-3,3);
+      var top = (r/(rows-1))*82 + rand(-4,4);
+      btn.style.left = left+'%';
+      btn.style.top = top+'%';
+      btn.style.animationDelay = '-'+rand(0,4)+'s';
+      var dur = rand(2,4.5);
+      btn.querySelector; // noop
+      btn.style.setProperty('--dur', dur+'s');
+      var wishPair = wishes[wIdx];
+      btn.setAttribute('aria-label','wish');
+      (function(pair){
+        btn.addEventListener('click', function(){ openWish(pair); });
+      })(wishPair);
+      starField.appendChild(btn);
+      wIdx++;
+    }
+  }
+  // apply twinkle duration via inline style on ::before through CSS var fallback (use style tag injection)
+  document.querySelectorAll('.wish-star').forEach(function(el){
+    el.style.setProperty('animation','none');
+  });
+
+  var wishModal = document.getElementById('wish-modal');
+  var wishAr = document.getElementById('wish-ar');
+  var wishEn = document.getElementById('wish-en');
+  function openWish(pair){
+    // detect which of pair[0]/pair[1] is arabic
+    var arText = /[\u0600-\u06FF]/.test(pair[0]) ? pair[0] : pair[1];
+    var enText = /[\u0600-\u06FF]/.test(pair[0]) ? pair[1] : pair[0];
+    wishAr.textContent = arText;
+    wishEn.textContent = enText;
+    wishModal.classList.add('show');
+  }
+  document.getElementById('wish-close').addEventListener('click', function(){ wishModal.classList.remove('show'); });
+  wishModal.addEventListener('click', function(e){ if(e.target===wishModal) wishModal.classList.remove('show'); });
+
+  /* ---------------- Grandma's envelope ---------------- */
+  var envScene = document.getElementById('envelope-scene');
+  var envSeal = document.getElementById('env-seal');
+  var letterInner = document.getElementById('letter-inner');
+  var letterModal = document.getElementById('letter-modal');
+  envSeal.addEventListener('click', function(){
+    envScene.classList.add('open');
+  });
+  letterInner.addEventListener('click', function(){
+    if(envScene.classList.contains('open')) letterModal.classList.add('show');
+  });
+  document.getElementById('letter-modal-close').addEventListener('click', function(){
+    letterModal.classList.remove('show');
+  });
+  letterModal.addEventListener('click', function(e){ if(e.target===letterModal) letterModal.classList.remove('show'); });
+
+  /* ---------------- Finale sequence ---------------- */
+  var finaleLines = document.querySelectorAll('.finale-line, .finale-credit');
+  var finaleObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        finaleLines.forEach(function(line, idx){
+          setTimeout(function(){ line.classList.add('show'); }, idx*1400);
+        });
+        setTimeout(function(){ document.getElementById('fade-out').classList.add('show'); }, finaleLines.length*1400 + 2500);
+        finaleObserver.disconnect();
+      }
+    });
+  }, { threshold:0.5 });
+  finaleObserver.observe(document.getElementById('finale'));
+
+  /* ---------------- Gentle procedural music-box lullaby ---------------- */
+  var audioCtx = null;
+  var musicOn = true;
+  var masterGain = null;
+  var melodyTimer = null;
+  var melody = [523.25,659.25,783.99,659.25,523.25,587.33,783.99,880.00,783.99,659.25,523.25,493.88];
+  var noteIndex = 0;
+
+  function startAudio(){
+    if(audioCtx) return;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.05;
+      masterGain.connect(audioCtx.destination);
+      scheduleNote();
+    }catch(e){ /* audio unsupported, fail silently */ }
+  }
+  function playTone(freq, time, dur){
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(1, time+0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, time+dur);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(time); osc.stop(time+dur+0.05);
+  }
+  function scheduleNote(){
+    if(!audioCtx) return;
+    if(musicOn){
+      playTone(melody[noteIndex % melody.length], audioCtx.currentTime, 1.1);
+      noteIndex++;
+    }
+    melodyTimer = setTimeout(scheduleNote, 900);
+  }
+  var toggleBtn = document.getElementById('music-toggle');
+  var iconOn = document.getElementById('icon-on');
+  toggleBtn.addEventListener('click', function(){
+    musicOn = !musicOn;
+    if(musicOn){
+      iconOn.setAttribute('stroke','#4a4056');
+      if(masterGain) masterGain.gain.value = 0.05;
+      if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+    } else {
+      iconOn.setAttribute('stroke','#c9b8c4');
+      if(masterGain) masterGain.gain.value = 0.0001;
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
